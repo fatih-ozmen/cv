@@ -1,0 +1,12 @@
+# Build outputs
+modern-cv/*cv*.pdf
+modern-cv/preview*.png
+cv_*.pdf
+dist/
+junk/**
+
+# Private data (never public)
+personal/
+
+# OS / editor
+.DS_Store

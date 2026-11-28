@@ -1,0 +1,86 @@
+name: Release CV PDFs
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.5, v1.5, 2.0)'
+        required: true
+        default: 'v1.0'
+      upload_to_release:
+        description: 'Upload to existing GitHub Release matching version tag?'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Project Fonts (Source Sans 3, Roboto, Font Awesome 7)
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cp fonts/* ~/.local/share/fonts/
+          fc-cache -f
+
+      - name: Cache Typst Packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/typst/packages
+          key: ${{ runner.os }}-typst-packages-${{ hashFiles('modern-cv/**/*.typ') }}
+          restore-keys: |
+            ${{ runner.os }}-typst-packages-
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v4
+
+      - name: Resolve and Format Version
+        id: format_version
+        run: |
+          RAW_TAG="${{ github.event.release.tag_name || inputs.version || 'v1' }}"
+          # Strip leading 'v' or 'V' to normalize
+          CLEAN_TAG="${RAW_TAG#[vV]}"
+          # Replace all dots with hyphens (e.g. 1.5 -> 1-5)
+          FORMATTED_TAG="${CLEAN_TAG//./-}"
+          # Prepend 'v' prefix
+          VERSION="v${FORMATTED_TAG}"
+
+          echo "VERSION=${VERSION}" >> $GITHUB_ENV
+          echo "Raw tag: ${RAW_TAG}"
+          echo "Normalized version: ${VERSION}"
+
+      - name: Use public placeholder personal data
+        # Real contact info and photo live in gitignored modern-cv/personal/personal.typ.
+        # CI always builds with the example file, so public release PDFs contain no personal data.
+        run: mkdir -p modern-cv/personal && cp modern-cv/personal.example.typ modern-cv/personal/personal.typ
+
+      - name: Compile CVs
+        run: |
+          mkdir -p dist
+          for f in modern-cv/fatih_ozmen_cv_*.typ; do
+            name=$(basename "$f" .typ)
+            typst compile "$f" "dist/${name}_${VERSION}.pdf" --font-path fonts/
+          done
+          ls -la dist
+
+      - name: Upload PDF Artifacts to Workflow Run
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdfs-${{ env.VERSION }}
+          path: dist/*.pdf
+
+      - name: Attach PDFs to GitHub Release
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.upload_to_release)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TARGET_TAG="${{ github.event.release.tag_name || inputs.version }}"
+          gh release upload "$TARGET_TAG" dist/*.pdf --clobber

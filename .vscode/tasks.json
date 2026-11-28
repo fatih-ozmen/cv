@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build All CVs",
+      "type": "shell",
+      "command": "[ -f modern-cv/personal/personal.typ ] || { mkdir -p modern-cv/personal; cp modern-cv/personal.example.typ modern-cv/personal/personal.typ; }; for f in modern-cv/fatih_ozmen_cv_*.typ; do typst compile \"$f\" \"${f%.typ}.pdf\" --font-path fonts/ || exit 1; done",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent", "panel": "shared" }
+    },
+    {
+      "label": "Build English CV (EN)",
+      "type": "shell",
+      "command": "[ -f modern-cv/personal/personal.typ ] || { mkdir -p modern-cv/personal; cp modern-cv/personal.example.typ modern-cv/personal/personal.typ; }; typst compile modern-cv/fatih_ozmen_cv_en.typ modern-cv/fatih_ozmen_cv_en.pdf --font-path fonts/",
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent", "panel": "shared" }
+    },
+    {
+      "label": "Build Turkish CV (TR)",
+      "type": "shell",
+      "command": "[ -f modern-cv/personal/personal.typ ] || { mkdir -p modern-cv/personal; cp modern-cv/personal.example.typ modern-cv/personal/personal.typ; }; typst compile modern-cv/fatih_ozmen_cv_tr.typ modern-cv/fatih_ozmen_cv_tr.pdf --font-path fonts/",
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent", "panel": "shared" }
+    },
+    {
+      "label": "Create GitHub Release",
+      "type": "shell",
+      "command": "gh release create \"${input:version}\" --title \"CV ${input:version}\" --generate-notes",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "version", "type": "promptString", "description": "Release version (e.g. v1.0)", "default": "v1.0" }
+  ]
+}
