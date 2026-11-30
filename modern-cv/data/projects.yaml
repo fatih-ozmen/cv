@@ -1,0 +1,50 @@
+# İş dışı projeler. Alanlar için experience.yaml başındaki açıklamaya bakın.
+
+- id: call-recording
+  tags: [python, fastapi, llm, async, security, integration]
+  title: { en: Multi-Tenant Call Recording Processing Pipeline }
+  org: { en: Technical case study (hiring process) }
+  location: ""
+  start: "2026-11"
+  intro:
+    en: >-
+      Built a multi-tenant backend that transcribes Turkish call center recordings, masks personal
+      data, and sends meeting requests and complaints to a CRM. Made and documented the architecture
+      decisions myself and used Claude Code for implementation.
+  bullets:
+    - id: call-recording.temporal
+      tags: [python, async]
+      en:
+        label: Durable Workflow (Temporal)
+        text: >-
+          Built a Temporal workflow that takes each recording through transcription, masking, analysis
+          and CRM steps; on service failures the recording waits and retries without being lost, and
+          reprocessing skips completed steps.
+
+    - id: call-recording.rls
+      tags: [database, security]
+      en:
+        label: Multi-Tenant Data Isolation (PostgreSQL RLS)
+        text: >-
+          Enforced tenant isolation with PostgreSQL row-level security on top of the application
+          filter, used separate database roles for the app and migrations, and verified isolation with
+          tests.
+
+    - id: call-recording.pii
+      tags: [llm, security]
+      en:
+        label: Personal Data Protection (LLM, Encryption)
+        text: >-
+          Detected personal data with an LLM but did the masking in code instead of leaving it to the
+          LLM; stored raw transcripts and the personal data vault encrypted.
+
+    - id: call-recording.crm
+      tags: [integration]
+      en:
+        label: Reliable CRM Integration
+        text: >-
+          Connected to a CRM API with a high failure rate using tenant-scoped idempotency keys, rate
+          limit handling (429 / Retry-After) and an ordering that prevents double bookings.
+
+  technologies: [Python, FastAPI, Temporal, PostgreSQL, SQLAlchemy, Alembic, ElevenLabs STT,
+    Groq LLM, Docker]

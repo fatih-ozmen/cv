@@ -1,6 +1,7 @@
 #import "@preview/modern-cv:0.10.0": *
 #import "@preview/fontawesome:0.6.0": *
 #import "theme.typ": *
+#import "lib/cv.typ": *
 #import "personal/personal.typ": personal // 🔒 gizli; yoksa personal.example.typ kopyalanır
 
 // Fatih Özmen - English CV (international version, no photo)
@@ -51,12 +52,14 @@
 // PDF metadata: şablon başlığı "Résumé" yapıyor, burada eziliyor
 #set document(title: "Fatih Özmen – Backend Developer CV")
 
-#include "sections_fatih_en/summary.typ"
-#include "sections_fatih_en/skills.typ"
+// İçerik modern-cv/data/*.yaml dosyalarında, çizim lib/cv.typ içinde.
 // Sayfa 1: Summary, Skills, Experience (Sonay) | Sayfa 2: Smart Maple, Internships, Projects, Education, Languages
-// Sayfa sonu experience.typ içinde, Sonay ile Smart Maple arasında (AGENTS.md 3.8)
-#include "sections_fatih_en/experience.typ"
-#include "sections_fatih_en/internships.typ"
-#include "sections_fatih_en/projects.typ"
-#include "sections_fatih_en/education.typ"
+// Sayfa sonu Sonay ile Smart Maple arasında (AGENTS.md 3.8)
+#let lang = "en"
+#summary-section(lang)
+#skills-section(lang)
+#entries-section("experience", lang, pagebreak-after: "sonay")
+#entries-section("internships", lang)
+#entries-section("projects", lang)
+#education-section(lang)
 

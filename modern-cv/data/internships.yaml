@@ -1,0 +1,59 @@
+# Stajlar. Alanlar için experience.yaml başındaki açıklamaya bakın.
+# Kademeli çıkarma sırası personal/TODO.md → "İleride" bölümünde.
+
+- id: tua
+  tags: [dotnet, backend]
+  title: { en: Backend Developer Intern }
+  org: Türkiye Ulusal Ajansı
+  location: Ankara, Türkiye
+  start: "2024-09"
+  end: "2024-12"
+  bullets:
+    - id: tua.rest-apis
+      tags: [dotnet, backend]
+      en:
+        text: >-
+          Developed REST APIs with C\#, ASP.NET Core, Entity Framework Core and MSSQL in a layered
+          service / repository structure, using AutoMapper, FluentValidation and Swagger.
+
+    - id: tua.di-registration
+      tags: [dotnet]
+      en:
+        text: >-
+          Wrote a reflection-based mechanism that automatically registers service and repository
+          implementations in the DI container.
+
+- id: smart-maple-intern
+  tags: [python, scraping]
+  title: { en: Python Developer Intern }
+  org: Smart Maple
+  location: Ankara, Türkiye
+  start: "2024-07"
+  end: "2024-08"
+  bullets:
+    - id: smart-maple-intern.bugfix
+      tags: [python, scraping, debugging]
+      en:
+        text: Found and fixed bugs in existing Python web scrapers.
+
+- id: qualsem
+  tags: [mobile]
+  title: { en: Flutter Developer Intern (Long-Term) }
+  org: Qualsem
+  location: Kocaeli, Türkiye
+  start: "2023-10"
+  end: "2024-01"
+  bullets:
+    - id: qualsem.flutter
+      tags: [mobile]
+      en:
+        text: >-
+          Built Flutter app features with Firebase (Authentication, Firestore, Storage) and Google
+          Maps, including device location tracking, route history and markers that rotate with the
+          direction of movement.
+
+    - id: qualsem.keycloak
+      tags: [security, devops]
+      en:
+        text: >-
+          Set up and evaluated Keycloak as an authentication solution with Docker and on Linux.

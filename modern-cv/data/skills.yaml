@@ -1,0 +1,56 @@
+# Teknik Yetkinlikler (AGENTS.md 3.5 ve 3.8.1)
+# - strong: ileri seviye / prodüksiyon deneyimi (kalın yazılır). Sadece Fatih'in onayladıkları.
+# - regular: çalışma yetkinliği. Her zaman strong'dan sonra gelir.
+# - En fazla 8 satır; her satır tek satıra sığmalı.
+
+legend:
+  en: "*(Bold items:* Most used in production · *Regular:* Working knowledge)"
+
+rows:
+  - id: languages
+    tags: [python, go]
+    label: { en: Programming Languages }
+    strong: [Python, SQL]
+    regular: [Go]
+
+  - id: backend
+    tags: [python, go, backend]
+    label: { en: Backend }
+    strong: [FastAPI, Pydantic, SQLAlchemy (async), Alembic]
+    regular: [Django, DRF, chi, sqlc]
+
+  - id: auth
+    tags: [security, backend]
+    label: { en: Auth & Security }
+    strong: [JWT (access/refresh), RBAC]
+    regular: [Google SSO, Argon2, bcrypt, Rate limiting]
+
+  - id: databases
+    tags: [database]
+    label: { en: Databases & Search }
+    strong: [PostgreSQL]
+    regular: [Redis, MongoDB, OpenSearch (kNN)]
+
+  - id: jobs-llm
+    tags: [llm, async]
+    label: { en: Background Jobs & LLM }
+    strong: []
+    regular: [TaskIQ, Temporal, LangGraph, OpenRouter, Ollama]
+
+  - id: scraping
+    tags: [scraping]
+    label: { en: Web Scraping }
+    strong: [Scrapy]
+    regular: [Selenium, Playwright, Requests, HTTPX, BeautifulSoup, WebSocket]
+
+  - id: devops
+    tags: [devops]
+    label: { en: Cloud & DevOps }
+    strong: [Docker, Git / GitHub]
+    regular: [Docker Compose, Coolify, AWS S3, AWS SES, GCS]
+
+  - id: quality
+    tags: [python]
+    label: { en: Code Quality }
+    strong: []
+    regular: [Pyright, Pylint, Black, isort, pre-commit, Poetry]

@@ -29,16 +29,26 @@ cv/
 │   │   └── sources/                   # Onaylı kaynak metinler (en/, tr/)
 │   ├── personal.example.typ           # Public örnek (sahte değerler); CI bununla derler
 │   ├── fatih_ozmen_cv_tr.typ          # Ana Türkçe Master CV (planlandı)
-│   ├── fatih_ozmen_cv_en.typ          # Ana İngilizce Master CV
-│   ├── sections_fatih_tr/             # Türkçe Bölümler (planlandı)
-│   └── sections_fatih_en/             # İngilizce Bölümler (Birebir Senkron)
-│       ├── summary.typ                # Özet
-│       ├── skills.typ                 # Kategorili Teknik Yetkinlikler
-│       ├── experience.typ             # İş Deneyimleri (Sonay Yatırım, Smart Maple)
-│       ├── internships.typ            # Stajlar
-│       ├── projects.typ               # İş dışı projeler (Case Study)
-│       └── education.typ              # Eğitim & Diller
+│   ├── fatih_ozmen_cv_en.typ          # Ana İngilizce Master CV (dil + başlık + bölüm sırası)
+│   ├── lib/
+│   │   └── cv.typ                     # 🖨️ RENDERER: YAML'ı şablonla çizer (görünüm burada)
+│   └── data/                          # 📄 İÇERİK: tüm metinler, EN ve TR yan yana
+│       ├── i18n.yaml                  # Bölüm başlıkları, etiketler, ay adları
+│       ├── summary.yaml               # Özet
+│       ├── skills.yaml                # Kategorili Teknik Yetkinlikler (strong / regular)
+│       ├── experience.yaml            # İş Deneyimleri (Sonay Yatırım, Smart Maple)
+│       ├── internships.yaml           # Stajlar
+│       ├── projects.yaml              # İş dışı projeler (Case Study)
+│       └── education.yaml             # Eğitim & Diller
 ```
+
+### 1.1. Veri Katmanı (YAML)
+- **İçerik yalnızca `modern-cv/data/*.yaml` dosyalarında değiştirilir.** `lib/cv.typ` görünümü, ana dosyalar dili ve bölüm sırasını belirler.
+- Her kayıt ve madde kalıcı bir `id` ve `tags` taşır. Dile bağlı alanlar `{ en: ..., tr: ... }` biçimindedir; şirket adı, konum ve teknoloji listesi gibi düz değerler her dilde aynen kullanılır.
+- Bir dilde metni olmayan madde o dilde derlenmez; derleme `'<id>' için '<dil>' metni eksik` hatasıyla durur. Böylece EN/TR senkronu (3.1) zorunlu hâle gelir.
+- Metinlerde Typst biçimi geçerlidir: `` `kod` ``, `*kalın*`, `C\#` gibi kaçışlar. Uzun metinler `>-` blok skaleriyle yazılır.
+- Tarihler `start: "2025-05"` / `end: "2026-09"` (yıl tek başına `"2020"`) biçiminde tutulur ve dile göre biçimlenir (`May 2025 – Sep 2026`).
+- Sayfa sonu ana dosyada `entries-section("experience", lang, pagebreak-after: "sonay")` ile verilir. Bir maddeyi silmeden çıkarmak için `exclude: ("smart-maple.client-requests",)` kullanılır.
 
 `resume.typ`, `coverletter*.typ` ve `sections/` dosyaları `modern-cv` şablonunun örnekleridir. Ön yazı hazırlarken referans olarak kullanılabilir.
 
@@ -99,7 +109,7 @@ CV'nin renk paleti ve görsel stilleri tek bir yerden, `modern-cv/theme.typ` dos
 - Global ATS uyumu için varsayılan sürüm **`profile-picture: none`** ile fotoğrafsızdır. Türkiye başvuruları için ayrıca fotoğraflı bir sürüm (`personal/profile.png`, `personal.photo` alanından) üretilebilir.
 
 ### 3.8. Sayfa Bütçesi
-- Her iki dil sürümü de **en fazla 2 sayfa** olmalıdır. Sayfa 1'de başlık, özet (Summary), beceriler (Skills) ve en güncel iş deneyimi (Sonay Yatırım) yer alır. Sayfa 2'de Smart Maple, stajlar (Internships), projeler (Projects), eğitim (Education) ve diller (Languages) bulunur. References satırı yazılmaz. Sayfa sonu (`#pagebreak()`) `experience.typ` içinde, Sonay ile Smart Maple kayıtlarının arasındadır. Sonay kaydı sayfa 1'e sığmazsa bölünmez; Sonay'ın en uzun maddeleri kısaltılır. Sayfa 2 taşarsa önce Smart Maple'daki "Client Requests" maddesi çıkarılır, sonra en uzun maddeler kısaltılır. Sayfa 3'e taşmaya asla izin verilmez.
+- Her iki dil sürümü de **en fazla 2 sayfa** olmalıdır. Sayfa 1'de başlık, özet (Summary), beceriler (Skills) ve en güncel iş deneyimi (Sonay Yatırım) yer alır. Sayfa 2'de Smart Maple, stajlar (Internships), projeler (Projects), eğitim (Education) ve diller (Languages) bulunur. References satırı yazılmaz. Sayfa sonu ana dosyada `pagebreak-after: "sonay"` ile Sonay ile Smart Maple kayıtlarının arasına konur. Sonay kaydı sayfa 1'e sığmazsa bölünmez; Sonay'ın en uzun maddeleri kısaltılır. Sayfa 2 taşarsa önce Smart Maple'daki "Client Requests" maddesi çıkarılır, sonra en uzun maddeler kısaltılır. Sayfa 3'e taşmaya asla izin verilmez.
 - Bir kayıt (iş, staj, proje) asla iki sayfaya bölünmez. 2. sayfa yarı boş kalmayacak şekilde dengelenir.
 
 #### 3.8.1. Sayfa 1 Bütçesi ve Büyüme Kuralları
@@ -114,7 +124,7 @@ Sayfa 1 bilerek dolu tutulur. Bu yüzden her ekleme bir bedelle gelir:
 - **İlana özel sürüm:** Farklı bir alana (örneğin .NET) başvurulacaksa ana CV şişirilmez. `fatih_ozmen_cv_en_<alan>.typ` adıyla ayrı bir sürüm oluşturulur.
 
 ### 3.9. Kişisel Veri Gizliliği (Public Repo)
-- Repo public'tir. Telefon, e-posta, LinkedIn, konum ve fotoğraf **asla** `.typ` dosyalarına doğrudan yazılmaz. Hepsi gizli `modern-cv/personal/personal.typ` dosyasından `personal.<alan>` olarak okunur.
+- Repo public'tir. Telefon, e-posta, LinkedIn, konum ve fotoğraf **asla** `.typ` ya da `data/*.yaml` dosyalarına doğrudan yazılmaz. Hepsi gizli `modern-cv/personal/personal.typ` dosyasından `personal.<alan>` olarak okunur.
 - Gizli olan her şey (iletişim bilgileri, fotoğraf, notlar, kaynak metinler) `modern-cv/personal/` klasöründe durur. `.gitignore`'da yalnızca `personal/` satırı vardır, dosya adları listelenmez. Yeni bir alan eklenirse sahte değeriyle `personal.example.typ` dosyasına da eklenir.
 - Fotoğraflı sürüm fotoğrafı `personal.photo` alanından alır. Bu alan örnek dosyada `none` olduğu için CI fotoğrafsız derler.
 - CI her zaman örnek dosyayla derler. Release PDF'leri public olduğu için içlerinde gerçek iletişim bilgisi bulunmaz. Gerçek bilgili PDF yalnızca yerelde üretilir.

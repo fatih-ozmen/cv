@@ -1,0 +1,145 @@
+# İş Deneyimi. Kayıt alanları (internships.yaml ve projects.yaml da aynı yapıyı kullanır):
+#   id, tags, title, org, location, start ("YYYY-MM" ya da "YYYY"), end (yoksa tek tarih yazılır),
+#   intro (isteğe bağlı), bullets (id, tags, <dil>: {label, text}), technologies (isteğe bağlı)
+# Dile bağlı alanlar { en: ..., tr: ... } biçimindedir; düz değerler her dilde aynen yazılır.
+# Metinlerde Typst biçimi geçerlidir: `kod`, *kalın*, özel karakterler için \# gibi kaçış.
+
+- id: sonay
+  tags: [python, go, backend]
+  title: { en: Software Engineer }
+  org: Sonay Yatırım
+  location: Ankara, Türkiye
+  start: "2025-05"
+  end: "2026-09"
+  intro:
+    en: >-
+      Worked in the IT team of a construction-sector company. Developed the backends of the company's
+      multiplayer mobile game, an LLM-based content generation service and internal tools with Python
+      (FastAPI, Django) and Go.
+  bullets:
+    - id: sonay.game-backend
+      tags: [python, fastapi, backend]
+      en:
+        label: Game Backend (FastAPI)
+        text: >-
+          Set up the game backend as a single FastAPI app split into feature modules (about 25), each
+          with router / service / repository layers on async SQLAlchemy, a shared base repository and a
+          shared core; built team and invitation management, notifications, user and category
+          statistics, leaderboard ranking queries and S3 uploads for avatars and logos.
+
+    - id: sonay.llm-service
+      tags: [python, fastapi, llm]
+      en:
+        label: LLM Content Service (FastAPI, LangGraph, OpenSearch)
+        text: >-
+          Set up a separate service (API, worker, PostgreSQL, Redis, OpenSearch) with Docker Compose;
+          built a multi-step LangGraph pipeline that generates content, checks it for category fit,
+          correctness and quality, revises it when needed and sends failed items to human review;
+          detected duplicates against existing and same-batch content with embeddings and kNN search.
+
+    - id: sonay.jobs-integration
+      tags: [python, async, integration, security]
+      en:
+        label: Background Jobs & Integration (TaskIQ)
+        text: >-
+          Ran generation on TaskIQ workers with Redis, with periodic jobs and stuck-job detection; built
+          category sync, content delivery and deletion notices with the main app over internal-token
+          endpoints; added prompt injection defenses, rate limiting and an audit log.
+
+    - id: sonay.rbac
+      tags: [python, fastapi, security]
+      en:
+        label: Role-Based Access Control (RBAC)
+        text: >-
+          Designed admin roles with `resource.action` permissions, enforced by a FastAPI dependency on
+          about 60 admin endpoints; wrote versioned seeders that add only missing records on deploy.
+
+    - id: sonay.auth
+      tags: [python, fastapi, security]
+      en:
+        label: Authentication (JWT, Google SSO)
+        text: >-
+          Built sign-up, email verification, password reset, sessions with JWT access/refresh tokens
+          and Argon2 password hashing, and Google SSO with redirects for mobile clients.
+
+    - id: sonay.go-backend
+      tags: [go, backend, security]
+      en:
+        label: Go Backend (chi, sqlc, AWS S3/SES)
+        text: >-
+          Prepared a Go boilerplate with separate domain, use case, infrastructure and HTTP layers
+          (dependencies behind interfaces) that became the base of an internal project tracking system;
+          wrote JWT/bcrypt authentication, user and profile modules with S3 photo uploads and SES
+          password reset emails, an in-memory IP rate limiter with `sync.Mutex`, graceful shutdown and
+          slog logging.
+
+    - id: sonay.drf
+      tags: [python, django]
+      en:
+        label: Django REST Framework (GCS)
+        text: >-
+          For a PDF translation app, wrote cookie-based JWT authentication with Google sign-in,
+          signed-URL uploads to Google Cloud Storage, and endpoints to check, restart and cancel
+          translation jobs.
+
+  technologies: [Python, FastAPI, Django, DRF, Pydantic, SQLAlchemy, Alembic, PostgreSQL, Redis,
+    OpenSearch, LangGraph, TaskIQ, OpenRouter, Ollama, Go, chi, sqlc, JWT, AWS S3/SES, GCS, Docker,
+    Coolify]
+
+- id: smart-maple
+  tags: [python, scraping]
+  title: { en: Software Engineer }
+  org: Smart Maple
+  location: Ankara, Türkiye
+  start: "2025-03"
+  end: "2025-05"
+  intro:
+    en: >-
+      Operated, maintained and developed web scraping systems that deliver periodic and real-time data
+      to clients.
+  bullets:
+    - id: smart-maple.monthly
+      tags: [python, scraping, database]
+      en:
+        label: Monthly Data Delivery (15–20 Sources, MongoDB)
+        text: >-
+          Ran the monthly collection system that gathers from a few hundred up to 150,000 records per
+          site; fixed and reran failed jobs, checked data in MongoDB and delivered it to the client as
+          CSV.
+
+    - id: smart-maple.realtime
+      tags: [python, scraping]
+      en:
+        label: Real-Time Data Collection (5-Minute Interval)
+        text: >-
+          In a team-maintained system running every 5 minutes, monitored scrapers, solved proxy-related
+          issues and added new sources.
+
+    - id: smart-maple.extraction
+      tags: [python, scraping]
+      en:
+        label: Data Extraction (Scrapy, WebSocket)
+        text: >-
+          Wrote new scrapers and updated existing Scrapy-based ones that extract data from REST APIs,
+          HTML, embedded JavaScript data and WebSocket connections; added reconnection and retry to
+          WebSocket scraping so interrupted runs resume where they stopped.
+
+    - id: smart-maple.browser
+      tags: [python, scraping, debugging]
+      en:
+        label: Browser Automation & Debugging (Selenium, Playwright)
+        text: >-
+          Maintained Selenium-based scrapers and obtained cookie-based session data through browser
+          automation; traced failures in logs to site structure changes and fixed the root cause.
+
+    # Sayfa 2 taşarsa ilk çıkarılacak madde (AGENTS.md 3.8)
+    - id: smart-maple.client-requests
+      tags: [scraping]
+      en:
+        label: Client Requests
+        text: >-
+          Fixed incorrect fields, added new fields and removed unneeded ones based on post-delivery
+          client feedback.
+
+  technologies: [Python, Scrapy, Selenium, Playwright, Requests, HTTPX, BeautifulSoup, Pydantic,
+    WebSocket, MongoDB]

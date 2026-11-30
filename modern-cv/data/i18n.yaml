@@ -1,0 +1,18 @@
+# Dile bağlı sabit metinler: bölüm başlıkları, etiketler, ay adları.
+# Yeni bir dil eklendiğinde her alana o dilin karşılığı eklenir.
+
+headings:
+  summary: { en: Summary, tr: Özet }
+  skills: { en: Technical Skills, tr: Teknik Yetkinlikler }
+  experience: { en: Experience, tr: İş Deneyimi }
+  internships: { en: Internships, tr: Stajlar }
+  projects: { en: Projects, tr: Projeler }
+  education: { en: Education, tr: Eğitim }
+  languages: { en: Languages, tr: Diller }
+
+labels:
+  technologies: { en: Technologies, tr: Teknolojiler }
+
+months:
+  en: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  tr: [Oca, Şub, Mar, Nis, May, Haz, Tem, Ağu, Eyl, Eki, Kas, Ara]
