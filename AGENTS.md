@@ -94,12 +94,24 @@ CV'nin renk paleti ve görsel stilleri tek bir yerden, `modern-cv/theme.typ` dos
 - **Üçüncü Taraf Şirket/Proje İsimleri:** İzin alınmamış müşteri ve ürün adları yazılmaz. Proje, yaptığı işe göre tarif edilir: "Çok Oyunculu Mobil Oyun Platformu", "LLM ile Otomatik İçerik Üretimi Pipeline'ı" gibi. İşveren şirket adları (Sonay Yatırım, Smart Maple) yazılabilir.
 
 ### 3.7. Başlık ve Fotoğraf Politikası
-- Başlık **sola dayalıdır (left-aligned)**. İsim **tek renk, koyu antrasit (`#1a1a1a`) ve bold**, unvan satırı **bold lacivert** yazılır. İletişim bilgileri **tıklanabilir link** olur (`tel:`, `mailto:`, `linkedin`).
+- Başlık `modern-cv` şablonunun kendi **ortalanmış** başlığıdır (`resume.with(author: ...)`). Ad ince ve lacivert, soyad kalın ve koyu yazılır. Altında unvanlar (`positions`), ayrı satırda konum (`address`) ve `|` ile ayrılmış iletişim satırı yer alır. İletişim bilgileri **tıklanabilir link** olur (`tel:`, `mailto:`, LinkedIn). LinkedIn'de görünen metin ad soyaddır; link `personal.linkedin_user` alanından kurulur.
+- PDF başlık metadata'sı (`Title`) ana dosyada `#set document(title: ...)` ile ayarlanır; şablonun varsayılanı "Résumé" yazdığı için bu satır kaldırılmaz.
 - Global ATS uyumu için varsayılan sürüm **`profile-picture: none`** ile fotoğrafsızdır. Türkiye başvuruları için ayrıca fotoğraflı bir sürüm (`personal/profile.png`, `personal.photo` alanından) üretilebilir.
 
 ### 3.8. Sayfa Bütçesi
-- Her iki dil sürümü de **en fazla 2 sayfa** olmalıdır. Sayfa 1'de başlık, özet, beceriler ve eğitim; sayfa 2'de iş deneyimleri, stajlar ve projeler yer alır. Sayfa 3'e taşmaya asla izin verilmez.
+- Her iki dil sürümü de **en fazla 2 sayfa** olmalıdır. Sayfa 1'de başlık, özet (Summary), beceriler (Skills) ve en güncel iş deneyimi (Sonay Yatırım) yer alır. Sayfa 2'de Smart Maple, stajlar (Internships), projeler (Projects), eğitim (Education) ve diller (Languages) bulunur. References satırı yazılmaz. Sayfa sonu (`#pagebreak()`) `experience.typ` içinde, Sonay ile Smart Maple kayıtlarının arasındadır. Sonay kaydı sayfa 1'e sığmazsa bölünmez; Sonay'ın en uzun maddeleri kısaltılır. Sayfa 2 taşarsa önce Smart Maple'daki "Client Requests" maddesi çıkarılır, sonra en uzun maddeler kısaltılır. Sayfa 3'e taşmaya asla izin verilmez.
 - Bir kayıt (iş, staj, proje) asla iki sayfaya bölünmez. 2. sayfa yarı boş kalmayacak şekilde dengelenir.
+
+#### 3.8.1. Sayfa 1 Bütçesi ve Büyüme Kuralları
+Sayfa 1 bilerek dolu tutulur. Bu yüzden her ekleme bir bedelle gelir:
+- **Skills bütçesi:** En fazla **8 satır** olur ve her satır tek satıra sığar. Skills bir envanter değil, vitrindir: bilinen her şey değil, hedef ilanla ilgili olanlar yazılır. **Yeni bir şey eklenecekse bir şey çıkar.**
+- **Ekleme öncesi kontrol:** Summary, Skills ya da en güncel işe ekleme yapmadan önce derle ve sayfa 1'deki boşluğu ölç. Ekleme taşmaya yol açıyorsa ne çıkarılacağını **Fatih'e sor**, kendiliğinden kesme.
+- **Taşma olursa sırayla:**
+  1. Skills'teki tekrarlar çıkarılır (Experience'ta zaten geçen teknolojiler, açık adı ve kısaltması iki satır yiyen girdiler gibi).
+  2. En güncel işin en uzun maddesi kısaltılır. Mimari bilgiler en son kısaltılır.
+  3. Son çare: Skills, Experience'ın altına taşınır. ATS sırayı önemsemez, ama İK en çok kullanılan teknolojileri ilk bakışta görmek ister. Bu yüzden bu adım son seçenektir.
+- **Yeni iş eklendiğinde:** Yeni iş sayfa 1'e girer. Önceki en güncel iş (şu an Sonay) sayfa 2'ye geçer ve 4–5 maddeye iner, daha eski işler 2–3 maddeye düşer. Stajlar `personal/TODO.md` → "İleride" bölümündeki sırayla çıkarılır.
+- **İlana özel sürüm:** Farklı bir alana (örneğin .NET) başvurulacaksa ana CV şişirilmez. `fatih_ozmen_cv_en_<alan>.typ` adıyla ayrı bir sürüm oluşturulur.
 
 ### 3.9. Kişisel Veri Gizliliği (Public Repo)
 - Repo public'tir. Telefon, e-posta, LinkedIn, konum ve fotoğraf **asla** `.typ` dosyalarına doğrudan yazılmaz. Hepsi gizli `modern-cv/personal/personal.typ` dosyasından `personal.<alan>` olarak okunur.

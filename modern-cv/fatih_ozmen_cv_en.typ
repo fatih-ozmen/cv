@@ -6,16 +6,26 @@
 // Fatih Özmen - English CV (international version, no photo)
 // Build (repo kökünden): typst compile modern-cv/fatih_ozmen_cv_en.typ --font-path fonts/
 
-// Hide template default centered header to use our custom left-aligned header
-#show text.where(size: 32pt): none
-
+// Başlık: şablonun ortalanmış başlığı (eski örnek CV'nin ilk sürümündeki gibi, AGENTS.md 3.7).
+// İletişim bilgileri gizli personal.typ'den gelir.
+// Şablon adı "thin" ağırlıkla yazıyor (çok ince); eski örnek CV'deki gibi normal ağırlığa çekilir.
+#show text.where(weight: "thin"): set text(weight: "regular")
 #show: resume.with(
   author: (
     firstname: "Fatih",
     lastname: "Özmen",
-    positions: (),
+    email: personal.email,
+    phone: personal.phone,
+    linkedin: personal.linkedin_user,
+    address: personal.location,
+    positions: (
+      "Computer Engineer",
+      "Backend Developer",
+      "Python (FastAPI) & Go",
+    ),
   ),
   keywords: (
+    "Computer Engineer",
     "Backend Developer",
     "Software Engineer",
     "Python",
@@ -33,30 +43,20 @@
   show-footer: false,
   show-address-icon: false,
   paper-size: "a4",
+  contact-items-separator: box[#h(3pt)#text("|")#h(3pt)],
   font: "Source Sans 3",
   header-font: "Roboto",
 )
 
-// Header
-#block(width: 100%, below: 1.2em)[
-  #text(size: 26pt, weight: "bold", fill: theme-name-color)[
-    Fatih Özmen
-  ] \
-  #v(4.5pt)
-  #text(theme-accent-color, size: 9.5pt, weight: "bold")[
-    BACKEND DEVELOPER #h(3pt) · #h(3pt) PYTHON (FASTAPI) & GO
-  ] \
-  #v(4.5pt)
-  #set text(size: 9pt, fill: theme-text-color)
-  #box[#link(personal.phone_link)[#text(fill: theme-text-color)[#fa-icon("phone", fill: theme-accent-color)#h(3pt)#personal.phone]]] #h(6pt)|#h(6pt)
-  #box[#link("mailto:" + personal.email)[#text(fill: theme-text-color)[#fa-icon("envelope", fill: theme-accent-color)#h(3pt)#personal.email]]] #h(6pt)|#h(6pt)
-  #box[#link(personal.linkedin_url)[#text(fill: theme-text-color)[#fa-icon("linkedin", fill: theme-accent-color)#h(3pt)#personal.linkedin_label]]] #h(6pt)|#h(6pt)
-  #box[#fa-icon("location-dot", fill: theme-accent-color)#h(3pt)#personal.location]
-]
+// PDF metadata: şablon başlığı "Résumé" yapıyor, burada eziliyor
+#set document(title: "Fatih Özmen – Backend Developer CV")
 
 #include "sections_fatih_en/summary.typ"
 #include "sections_fatih_en/skills.typ"
-// #include "sections_fatih_en/experience.typ"   // 2b - yazılacak
-// #include "sections_fatih_en/internships.typ"  // 2c - yazılacak
-// #include "sections_fatih_en/projects.typ"     // 2d - yazılacak
+// Sayfa 1: Summary, Skills, Experience (Sonay) | Sayfa 2: Smart Maple, Internships, Projects, Education, Languages
+// Sayfa sonu experience.typ içinde, Sonay ile Smart Maple arasında (AGENTS.md 3.8)
+#include "sections_fatih_en/experience.typ"
+#include "sections_fatih_en/internships.typ"
+#include "sections_fatih_en/projects.typ"
 #include "sections_fatih_en/education.typ"
+
