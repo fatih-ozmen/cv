@@ -6,3 +6,9 @@ en: >-
   LLM integrations and service-to-service integrations. Previously maintained and debugged production
   web scraping systems. Values layered architecture and type-safe, maintainable code, and uses AI
   coding tools actively in daily development.
+tr: >-
+  Canlı projelerde Python (FastAPI, Django) ve Go ile REST API'ler geliştiren, yaklaşık 1,5 yıllık
+  deneyime sahip bir backend geliştiriciyim; kimlik doğrulama ve rol tabanlı yetkilendirme, arka plan
+  işleri, LLM entegrasyonları ve servisler arası entegrasyonlar üzerinde çalıştım. Öncesinde canlı web
+  scraping sistemlerinin bakımını ve hata ayıklamasını yaptım. Katmanlı mimariye, tip güvenli ve bakımı
+  kolay koda önem veriyorum; AI kodlama araçlarını günlük geliştirmede aktif olarak kullanıyorum.

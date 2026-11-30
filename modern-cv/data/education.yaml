@@ -1,17 +1,20 @@
 education:
   - id: gazi
-    title: Gazi University
+    title: { en: Gazi University, tr: Gazi Üniversitesi }
     location: Ankara, Türkiye
     start: "2020"
     end: "2024"
-    degree: { en: B.Sc. in Computer Engineering }
+    degree: { en: B.Sc. in Computer Engineering, tr: Bilgisayar Mühendisliği Lisans }
     details:
       - en: "*GPA:* 3.10 / 4.00"
+        tr: "*Genel Not Ortalaması:* 3,10 / 4,00"
 
 languages:
   - id: turkish
-    name: { en: Turkish }
-    level: { en: Native }
+    name: { en: Turkish, tr: Türkçe }
+    level: { en: Native, tr: Ana dil }
   - id: english
-    name: { en: English }
-    level: { en: "Intermediate (B1): good reading, working-level writing" }
+    name: { en: English, tr: İngilizce }
+    level:
+      en: "Intermediate (B1): good reading, working-level writing"
+      tr: "Orta (B1): okuma iyi, yazma iş düzeyinde"

@@ -58,7 +58,8 @@
 #let lang = "en"
 #summary-section(lang)
 #skills-section(lang)
-#entries-section("experience", lang, pagebreak-after: "sonay")
+// Sayfa 2 taşmasın diye "Client Requests" çıkarıldı (AGENTS.md 3.8, 2026-11-30); metni YAML'da duruyor
+#entries-section("experience", lang, pagebreak-after: "sonay", exclude: ("smart-maple.client-requests",))
 #entries-section("internships", lang)
 #entries-section("projects", lang)
 #education-section(lang)

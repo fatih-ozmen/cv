@@ -2,8 +2,12 @@
 
 - id: call-recording
   tags: [python, fastapi, llm, async, security, integration]
-  title: { en: Multi-Tenant Call Recording Processing Pipeline }
-  org: { en: Technical case study (hiring process) }
+  title:
+    en: Multi-Tenant Call Recording Processing Pipeline
+    tr: Çok Kiracılı Çağrı Kaydı İşleme Pipeline'ı
+  org:
+    en: Technical case study (hiring process)
+    tr: Teknik case study (işe alım süreci)
   location: ""
   start: "2026-11"
   intro:
@@ -11,6 +15,10 @@
       Built a multi-tenant backend that transcribes Turkish call center recordings, masks personal
       data, and sends meeting requests and complaints to a CRM. Made and documented the architecture
       decisions myself and used Claude Code for implementation.
+    tr: >-
+      Türkçe çağrı merkezi kayıtlarını metne çeviren, kişisel verileri maskeleyen, toplantı taleplerini
+      ve şikâyetleri CRM'e aktaran çok kiracılı bir backend geliştirdim. Mimari kararları kendim alıp
+      belgeledim, kodlamada Claude Code'u kullandım.
   bullets:
     - id: call-recording.temporal
       tags: [python, async]
@@ -20,6 +28,12 @@
           Built a Temporal workflow that takes each recording through transcription, masking, analysis
           and CRM steps; on service failures the recording waits and retries without being lost, and
           reprocessing skips completed steps.
+      tr:
+        label: Dayanıklı İş Akışı (Temporal)
+        text: >-
+          Her kaydı transkripsiyon, maskeleme, analiz ve CRM adımlarından geçiren bir Temporal workflow
+          kurdum. Dış servis hatalarında kayıt kaybolmadan bekleyip yeniden deneniyor; yeniden işlemede
+          tamamlanmış adımlar atlanıyor.
 
     - id: call-recording.rls
       tags: [database, security]
@@ -29,6 +43,12 @@
           Enforced tenant isolation with PostgreSQL row-level security on top of the application
           filter, used separate database roles for the app and migrations, and verified isolation with
           tests.
+      tr:
+        label: Çok Kiracılı Veri İzolasyonu (PostgreSQL RLS)
+        text: >-
+          Kiracı izolasyonunu uygulama filtresine ek olarak PostgreSQL row-level security ile
+          sağladım; uygulama ve migration için ayrı veritabanı rolleri kullandım, izolasyonu testlerle
+          doğruladım.
 
     - id: call-recording.pii
       tags: [llm, security]
@@ -37,6 +57,11 @@
         text: >-
           Detected personal data with an LLM but did the masking in code instead of leaving it to the
           LLM; stored raw transcripts and the personal data vault encrypted.
+      tr:
+        label: Kişisel Verilerin Korunması (LLM, Şifreleme)
+        text: >-
+          Kişisel verileri LLM ile tespit edip maskeleme işlemini LLM'e bırakmadan kodla yaptım; ham
+          transcript'leri ve kişisel veri kasasını şifreli sakladım.
 
     - id: call-recording.crm
       tags: [integration]
@@ -45,6 +70,11 @@
         text: >-
           Connected to a CRM API with a high failure rate using tenant-scoped idempotency keys, rate
           limit handling (429 / Retry-After) and an ordering that prevents double bookings.
+      tr:
+        label: Güvenilir CRM Entegrasyonu
+        text: >-
+          Hata oranı yüksek bir CRM API'sine kiracı bazlı idempotency anahtarları, rate limit (429 /
+          Retry-After) yönetimi ve çift randevuyu önleyen bir sıralamayla bağlandım.
 
   technologies: [Python, FastAPI, Temporal, PostgreSQL, SQLAlchemy, Alembic, ElevenLabs STT,
     Groq LLM, Docker]

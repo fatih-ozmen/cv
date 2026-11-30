@@ -3,7 +3,7 @@
 
 - id: tua
   tags: [dotnet, backend]
-  title: { en: Backend Developer Intern }
+  title: { en: Backend Developer Intern, tr: Backend Geliştirici Stajyer }
   org: Türkiye Ulusal Ajansı
   location: Ankara, Türkiye
   start: "2024-09"
@@ -15,6 +15,10 @@
         text: >-
           Developed REST APIs with C\#, ASP.NET Core, Entity Framework Core and MSSQL in a layered
           service / repository structure, using AutoMapper, FluentValidation and Swagger.
+      tr:
+        text: >-
+          C\#, ASP.NET Core, Entity Framework Core ve MSSQL ile katmanlı service / repository yapısında,
+          AutoMapper, FluentValidation ve Swagger kullanarak REST API'ler geliştirdim.
 
     - id: tua.di-registration
       tags: [dotnet]
@@ -22,10 +26,14 @@
         text: >-
           Wrote a reflection-based mechanism that automatically registers service and repository
           implementations in the DI container.
+      tr:
+        text: >-
+          Service ve repository implementasyonlarını DI container'a otomatik kaydeden reflection
+          tabanlı bir mekanizma yazdım.
 
 - id: smart-maple-intern
   tags: [python, scraping]
-  title: { en: Python Developer Intern }
+  title: { en: Python Developer Intern, tr: Python Geliştirici Stajyer }
   org: Smart Maple
   location: Ankara, Türkiye
   start: "2024-07"
@@ -35,10 +43,12 @@
       tags: [python, scraping, debugging]
       en:
         text: Found and fixed bugs in existing Python web scrapers.
+      tr:
+        text: Mevcut Python web scraper'larındaki hataları bulup düzelttim.
 
 - id: qualsem
   tags: [mobile]
-  title: { en: Flutter Developer Intern (Long-Term) }
+  title: { en: Flutter Developer Intern (Long-Term), tr: Flutter Geliştirici Stajyer (Uzun Dönem) }
   org: Qualsem
   location: Kocaeli, Türkiye
   start: "2023-10"
@@ -51,9 +61,18 @@
           Built Flutter app features with Firebase (Authentication, Firestore, Storage) and Google
           Maps, including device location tracking, route history and markers that rotate with the
           direction of movement.
+      tr:
+        text: >-
+          Firebase (Authentication, Firestore, Storage) ve Google Maps ile cihaz konum takibi, rota
+          geçmişi ve hareket yönüne göre dönen işaretçiler dahil Flutter uygulama özellikleri
+          geliştirdim.
 
     - id: qualsem.keycloak
       tags: [security, devops]
       en:
         text: >-
           Set up and evaluated Keycloak as an authentication solution with Docker and on Linux.
+      tr:
+        text: >-
+          Keycloak'u bir kimlik doğrulama çözümü olarak Docker ile ve Linux üzerinde kurup
+          değerlendirdim.

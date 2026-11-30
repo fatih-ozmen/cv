@@ -5,52 +5,53 @@
 
 legend:
   en: "*(Bold items:* Most used in production · *Regular:* Working knowledge)"
+  tr: "*(Kalın:* Prodüksiyonda en çok kullanılanlar · *Normal:* Çalışma düzeyinde bilgi)"
 
 rows:
   - id: languages
     tags: [python, go]
-    label: { en: Programming Languages }
+    label: { en: Programming Languages, tr: Programlama Dilleri }
     strong: [Python, SQL]
     regular: [Go]
 
   - id: backend
     tags: [python, go, backend]
-    label: { en: Backend }
+    label: { en: Backend, tr: Backend }
     strong: [FastAPI, Pydantic, SQLAlchemy (async), Alembic]
     regular: [Django, DRF, chi, sqlc]
 
   - id: auth
     tags: [security, backend]
-    label: { en: Auth & Security }
+    label: { en: Auth & Security, tr: Auth & Güvenlik }
     strong: [JWT (access/refresh), RBAC]
     regular: [Google SSO, Argon2, bcrypt, Rate limiting]
 
   - id: databases
     tags: [database]
-    label: { en: Databases & Search }
+    label: { en: Databases & Search, tr: Veritabanı & Arama }
     strong: [PostgreSQL]
     regular: [Redis, MongoDB, OpenSearch (kNN)]
 
   - id: jobs-llm
     tags: [llm, async]
-    label: { en: Background Jobs & LLM }
+    label: { en: Background Jobs & LLM, tr: Arka Plan İşleri & LLM }
     strong: []
     regular: [TaskIQ, Temporal, LangGraph, OpenRouter, Ollama]
 
   - id: scraping
     tags: [scraping]
-    label: { en: Web Scraping }
+    label: { en: Web Scraping, tr: Web Scraping }
     strong: [Scrapy]
     regular: [Selenium, Playwright, Requests, HTTPX, BeautifulSoup, WebSocket]
 
   - id: devops
     tags: [devops]
-    label: { en: Cloud & DevOps }
+    label: { en: Cloud & DevOps, tr: Bulut & DevOps }
     strong: [Docker, Git / GitHub]
     regular: [Docker Compose, Coolify, AWS S3, AWS SES, GCS]
 
   - id: quality
     tags: [python]
-    label: { en: Code Quality }
+    label: { en: Code Quality, tr: Kod Kalitesi }
     strong: []
     regular: [Pyright, Pylint, Black, isort, pre-commit, Poetry]

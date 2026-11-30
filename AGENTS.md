@@ -28,7 +28,7 @@ cv/
 │   │   ├── NOTES.md                   # Doğrulanmış gerçekler, sınırlar, ilerleme
 │   │   └── sources/                   # Onaylı kaynak metinler (en/, tr/)
 │   ├── personal.example.typ           # Public örnek (sahte değerler); CI bununla derler
-│   ├── fatih_ozmen_cv_tr.typ          # Ana Türkçe Master CV (planlandı)
+│   ├── fatih_ozmen_cv_tr.typ          # Ana Türkçe Master CV (dil + başlık + bölüm sırası)
 │   ├── fatih_ozmen_cv_en.typ          # Ana İngilizce Master CV (dil + başlık + bölüm sırası)
 │   ├── lib/
 │   │   └── cv.typ                     # 🖨️ RENDERER: YAML'ı şablonla çizer (görünüm burada)
@@ -109,7 +109,7 @@ CV'nin renk paleti ve görsel stilleri tek bir yerden, `modern-cv/theme.typ` dos
 - Global ATS uyumu için varsayılan sürüm **`profile-picture: none`** ile fotoğrafsızdır. Türkiye başvuruları için ayrıca fotoğraflı bir sürüm (`personal/profile.png`, `personal.photo` alanından) üretilebilir.
 
 ### 3.8. Sayfa Bütçesi
-- Her iki dil sürümü de **en fazla 2 sayfa** olmalıdır. Sayfa 1'de başlık, özet (Summary), beceriler (Skills) ve en güncel iş deneyimi (Sonay Yatırım) yer alır. Sayfa 2'de Smart Maple, stajlar (Internships), projeler (Projects), eğitim (Education) ve diller (Languages) bulunur. References satırı yazılmaz. Sayfa sonu ana dosyada `pagebreak-after: "sonay"` ile Sonay ile Smart Maple kayıtlarının arasına konur. Sonay kaydı sayfa 1'e sığmazsa bölünmez; Sonay'ın en uzun maddeleri kısaltılır. Sayfa 2 taşarsa önce Smart Maple'daki "Client Requests" maddesi çıkarılır, sonra en uzun maddeler kısaltılır. Sayfa 3'e taşmaya asla izin verilmez.
+- Her iki dil sürümü de **en fazla 2 sayfa** olmalıdır. Sayfa 1'de başlık, özet (Summary), beceriler (Skills) ve en güncel iş deneyimi (Sonay Yatırım) yer alır. Sayfa 2'de Smart Maple, stajlar (Internships), projeler (Projects), eğitim (Education) ve diller (Languages) bulunur. References satırı yazılmaz. Sayfa sonu ana dosyada `pagebreak-after: "sonay"` ile Sonay ile Smart Maple kayıtlarının arasına konur. Sonay kaydı sayfa 1'e sığmazsa bölünmez; Sonay'ın en uzun maddeleri kısaltılır. Sayfa 2 taşarsa önce Smart Maple'daki "Client Requests" maddesi çıkarılır (2026-11-30'da TR taşması nedeniyle iki dilde `exclude` ile çıkarıldı), sonra en uzun maddeler kısaltılır. Sayfa 3'e taşmaya asla izin verilmez.
 - Bir kayıt (iş, staj, proje) asla iki sayfaya bölünmez. 2. sayfa yarı boş kalmayacak şekilde dengelenir.
 
 #### 3.8.1. Sayfa 1 Bütçesi ve Büyüme Kuralları

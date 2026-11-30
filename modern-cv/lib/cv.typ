@@ -113,7 +113,7 @@
   heading-for("education", lang)
   for e in data.education {
     resume-entry(
-      title: e.title,
+      title: t(e.title, lang, e.id + ".title"),
       location: e.location,
       date: fmt-date(e.start, e.at("end", default: none), lang),
       description: t(e.degree, lang, e.id + ".degree"),
